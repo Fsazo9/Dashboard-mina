@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Confiabilidad</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; background-color: #f4f4f9; }
+        .tarjeta { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); max-width: 400px; }
+        .equipo { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 1px solid #eee; }
+        .alerta { color: #d9534f; font-weight: bold; }
+        .ok { color: #5cb85c; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <div class="tarjeta">
+        <h2>Estado de Flota</h2>
+        <p style="font-size: 0.8em; color: #666;">Última actualización: <span id="fecha-act">Cargando...</span></p>
+        <div id="contenedor-datos">Cargando datos operativos...</div>
+    </div>
+
+    <script>
+        // Esta instrucción se conecta al JSON generado por tu PC
+        fetch('datos_mina.json')
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('fecha-act').innerText = data.ultima_actualizacion;
+                
+                let htmlEquipos = '';
+                data.flota.forEach(item => {
+                    // Lógica simple: Si la disponibilidad es menor a 50, se pinta rojo
+                    let estadoColor = item.disponibilidad < 50 ? 'alerta' : 'ok';
+                    htmlEquipos += `
+                        <div class="equipo">
+                            <strong>${item.equipo}</strong>: 
+                            <span class="${estadoColor}">${item.disponibilidad}% de Disponibilidad</span>
+                        </div>
+                    `;
+                });
+                
+                document.getElementById('contenedor-datos').innerHTML = htmlEquipos;
+            })
+            .catch(error => {
+                console.error("Error:", error);
+                document.getElementById('contenedor-datos').innerHTML = "Error al conectar con la base de datos.";
+            });
+    </script>
+</body>
+</html>
