@@ -1,0 +1,14 @@
+{
+    "ultima_actualizacion": "2026-04-15 15:08:11",
+    "mensaje": "Prueba de conexi\u00f3n exitosa desde PC local",
+    "flota": [
+        {
+            "equipo": "PF-101",
+            "disponibilidad": 88.5
+        },
+        {
+            "equipo": "PF-102",
+            "disponibilidad": 12.0
+        }
+    ]
+}
